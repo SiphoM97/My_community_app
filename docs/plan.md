@@ -1,4 +1,4 @@
-🧭 MyCommunityApp – Flutter Build Plan (v2)
+MyCommunityApp – Flutter Build Plan (v2)
 1. Purpose
 
 MyCommunityApp is a civic infrastructure reporting platform empowering South Africans to report local infrastructure issues — potholes, broken streetlights, sewage leaks, etc. — directly to municipalities.
