@@ -19,10 +19,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
-      // Mock login success — use named route (GoRouter)
+      // ✅ Navigate using GoRouter
       context.goNamed('home');
     } else {
-      // Optionally show a snackbar
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please fix errors to continue')),
       );
@@ -39,6 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Login'), centerTitle: true),
       body: Padding(
@@ -65,7 +65,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 32),
-              // Email Field
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -82,7 +81,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 },
               ),
               const SizedBox(height: 16),
-              // Password Field
               TextFormField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
@@ -108,19 +106,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 },
               ),
               const SizedBox(height: 12),
-              // Forgot Password Link
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {
-                    // navigate to forgot password (named route)
-                    context.goNamed('forgot-password');
-                  },
+                  onPressed: () => context.goNamed('forgot-password'),
                   child: const Text('Forgot Password?'),
                 ),
               ),
               const SizedBox(height: 24),
-              // Login Button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -135,15 +128,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              // Sign Up Link
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text('Don\'t have an account?'),
                   TextButton(
                     onPressed: () {
-                      // navigate to signup (named route)
-                      context.goNamed('signup');
+                      // ✅ Navigate to SelectPositionScreen using GoRouter
+                      context.goNamed('select-role');
                     },
                     child: const Text('Sign Up'),
                   ),

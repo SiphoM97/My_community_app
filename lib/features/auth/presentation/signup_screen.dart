@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/presentation/app_theme.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -19,12 +20,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
-      // TODO: Replace with real signup logic
+      // Close keyboard
+      FocusScope.of(context).unfocus();
+
+      // ✅ Show message and navigate using GoRouter
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Account created! Redirecting...')),
       );
-      Navigator.of(context).pushReplacementNamed('/login');
+
+      // Navigate to login screen
+      context.goNamed('login');
     }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   @override
@@ -118,7 +132,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 children: [
                   const Text('Already have an account?'),
                   TextButton(
-                    onPressed: () => Navigator.of(context).pushNamed('/login'),
+                    onPressed: () => context.goNamed('login'),
                     child: const Text('Login'),
                   ),
                 ],

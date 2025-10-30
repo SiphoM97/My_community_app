@@ -5,14 +5,11 @@ import 'app_router.dart';
 import 'features/core/presentation/app_theme.dart';
 
 void main() {
-  runApp(MyCommunityApp());
+  runApp(const MyCommunityApp());
 }
 
 class MyCommunityApp extends StatelessWidget {
-  MyCommunityApp({Key? key}) : super(key: key);
-
-  // Use the router we created
-  final GoRouter _router = AppRouter.router;
+  const MyCommunityApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +17,7 @@ class MyCommunityApp extends StatelessWidget {
       title: 'MyCommunityApp',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.buildTheme(),
-      routerConfig: _router,
+      routerConfig: AppRouter.router, // ✅ Use AppRouter.router directly
     );
   }
 }

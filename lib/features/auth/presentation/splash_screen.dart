@@ -11,32 +11,32 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fadeAnimation;
+  late final AnimationController _controller;
+  late final Animation<double> _fadeAnimation;
 
   @override
   void initState() {
     super.initState();
 
-    // Fade-in animation setup
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
     );
+
     _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
 
     _controller.forward();
-
-    // Navigate to login after 3 seconds
-    Future.delayed(const Duration(seconds: 3), () {
-      context.goNamed('login');
-    });
   }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _onGetStarted() {
+    // Navigate using GoRouter
+    context.goNamed('login');
   }
 
   @override
@@ -50,7 +50,7 @@ class _SplashScreenState extends State<SplashScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(
-                'assets/images/logo.png', // make sure this path is correct
+                'assets/images/logo.png',
                 width: 180,
                 height: 180,
                 fit: BoxFit.contain,
@@ -62,6 +62,24 @@ class _SplashScreenState extends State<SplashScreen>
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppTheme.textPrimary,
                   fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 40),
+              SizedBox(
+                width: 180,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: _onGetStarted,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(28),
+                    ),
+                  ),
+                  child: const Text(
+                    'Get Started',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
             ],
